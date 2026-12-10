@@ -19,7 +19,7 @@
 
 | 项目 | 要求 |
 | --- | --- |
-| 系统 | Windows 10 / 11 |
+| 系统 | Windows 10 / 11（仅在 Windows 11 验证） |
 | 硬件 | 华为笔记本，固件暴露 `root\wmi:OemWMIMethod` 且包含 `HWMI_0` 实例 |
 | 运行时 | .NET Framework 4.x（Windows 自带） |
 | 权限 | 安装和切换都需要管理员权限 |
@@ -31,7 +31,7 @@
 
 ### 方式一：下载 Release
 
-下载最新 Release 压缩包，解压后右键打开 PowerShell（管理员），执行：
+下载 [最新 Release](https://github.com/xiaohudasb/huawei-turbo-button/releases/latest) 压缩包，解压后右键打开 PowerShell（管理员），执行：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\install.ps1
@@ -73,6 +73,14 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -Uninstall -Purge
 - **右键单击**：开启/关闭、刷新状态、悬浮/停靠、隐藏按钮、退出。
 - **托盘图标左键**：同样可以切换。
 - **桌面快捷方式**：点击后约 1 秒切换一次，不显示状态。
+
+命令行切换（需要管理员权限）：
+
+```powershell
+.\HuaweiTurboButton.exe --toggle
+```
+
+退出码：`0` 成功，`2` 固件拒绝，`3` 接口错误，`4` 权限不足。
 
 切换失败时按钮变红并弹出提示：
 
